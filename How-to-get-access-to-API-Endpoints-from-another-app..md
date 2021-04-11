@@ -17,8 +17,96 @@ app.js
 class myApp extends Homey.app {
   async onInit() {
     this.heimdallApp = this.homey.api.getApiApp('com.uc.heimdall');
+    this.heimdall = [];
 
     .....
 ```
 
+To make sure the Heimdall version on the users Homey is the correct version you will have to check that and set some information on the `this.heimdall` object to be used throughout your app
+```
+    await this.heimdallApp.getVersion()
+      .then((result) => {
+        var runningVersion = this.parseVersionString(result);
+        var neededVersion = this.parseVersionString('2.0.43');
+        if ( runningVersion.minor >= neededVersion.minor && runningVersion.patch >= neededVersion.patch ) {
+          this.log("Heimdall found with correct version");
+          this.heimdall.version = result;
+          this.heimdall.valid = true;
+          this.heimdall.apikey = Homey.env.APIKEY;
+        } else {
+          this.log("Heimdall found but incorrect version");
+          this.heimdall.valid = false
+        }
+      })
+      .catch((error) => {
+        this.error('Heimdall.getVersion', error);
+        this.heimdall.valid = false
+      });
+```
+
+To make the above code work you'll need to have the following function available in your code
+```
+  parseVersionString(version) {
+    if (typeof(version) != 'string') { return false; }
+    var x = version.split('.');
+    // parse from string or default to 0 if can't parse
+    var maj = parseInt(x[0]) || 0;
+    var min = parseInt(x[1]) || 0;
+    var pat = parseInt(x[2]) || 0;
+    return {
+        major: maj,
+        minor: min,
+        patch: pat
+    }
+  }
+```
+
+
 After doing this `this.heimdallApp` will give you access to the API respectively from your app.js and `this.homey.app.heimdallApp` will give you access from a `device.js` and `driver.js`
+You can use `this.heimdall` and `this.homey.app.heimdall` to check availability, access the version number and access the API Key.
+
+Now that you are able to access Heimdall you can do the cool stuff, like registering listening to realtime events that are sent by Heimdall
+
+```
+    if (this.heimdall.valid) {
+      this.heimdallApp
+        .on('realtime', (result,detail) => {
+          if ( result == "Surveillance Mode") {
+            this.log("The Surveillance Mode is set to: " + detail);
+          }
+        });
+    }
+```
+
+GET
+To access any of the GET Endpoints you will need code like this in your app
+```
+    if ( this.heimdall.valid ) {
+      this.heimdallApp.get('/devices')
+        .then((result) => console.log('Heimdall API devices: ', result))
+        .catch((error) => this.error('Heimdall API error: ', error));
+    }
+```
+
+POST
+To access any of the POST Endpoints you need an API Key. Requests made to a POST Endpoint that don't have a valid API Key will be dropped. To get a API Key for your app you can send me a Personal Message on the [Homey Community Forum](https://community.athom.com).
+
+The code will have to look like this
+```
+      if ( this.heimdall.valid ) {
+        let postBody = {          
+          "APIKEY": this.heimdall.apikey,
+          "actionReadable": <Action that will be displayed in Heimdall's log>,
+          "action": <disarm, arm, partially_arm, none>,
+          "value": <pincode>,
+          "diagnostics": {
+              "sourceApp": <your apps name>,
+              "sourceFile": "drivers/<driver id>/device.js",
+              "sourceDevice": <device name>
+          }
+        }
+        this.homey.app.heimdallApp.post('/keypad/action',postBody)
+          .then((result) => this.log('Post ENTER info to Heimdall succes: ', result))
+          .catch((error) => this.error('Post ENTER info to Heimdall error: ', error));
+      }
+```

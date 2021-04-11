@@ -136,5 +136,5 @@ so it doesn't get uploaded to GitHub. When running your app from the CLI or uplo
 the information in `env.json` can be retrieved by accessing `Homey.env` so retrieving the APIKEY from the `env.json` example and storing it in `this.heimdall.apikey` will look like this
 
 ```
-          this.heimdall.apikey = Homey.env.APIKEY;
+      this.heimdall.apikey = Homey.env.APIKEY;
 ```

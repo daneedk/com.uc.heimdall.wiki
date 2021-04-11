@@ -113,3 +113,24 @@ The code will have to look like this
           .catch((error) => this.error('Post ENTER info to Heimdall error: ', error));
       }
 ```
+
+API Key
+
+When using an API Key, please do not include in in your code! Create a file `env.json` like this
+```
+      { 
+          "APIKEY": "this is the provided API key"
+      }
+```
+
+and add that file to your `.gitignore` like this
+```
+env.json
+```
+so it doesn't get uploaded to GitHub. When running your app from the CLI or uploading it to the Athom Appstore the env.json file will be processed and kept hidden.
+
+the information in `env.json` can be retrieved by accessing `Homey.env` so retrieving the APIKEY from the `env.json` example and storing it in `this.heimdall.apikey` will look like this
+
+```
+          this.heimdall.apikey = Homey.env.APIKEY;
+```

@@ -131,7 +131,7 @@ and add that file to your `.gitignore` like this
 ```
 env.json
 ```
-so it doesn't get uploaded to GitHub. When running your app from the CLI or uploading it to the Athom Appstore the env.json file will be processed and kept hidden.
+so it doesn't get uploaded to GitHub. When running your app from the CLI or uploading it to the Athom Appstore the `env.json` file will be processed and kept hidden.
 
 the information in `env.json` can be retrieved by accessing `Homey.env` so retrieving the APIKEY from the `env.json` example and storing it in `this.heimdall.apikey` will look like this
 

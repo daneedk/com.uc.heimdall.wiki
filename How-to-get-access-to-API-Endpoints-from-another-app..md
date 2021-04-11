@@ -117,6 +117,7 @@ The code will have to look like this
 **API Key** **_IMPORTANT_**
 
 When using an API Key, please do not include in in your code! Create a file `env.json` like this
+
 **env.json**
 ```
       { 
@@ -125,6 +126,7 @@ When using an API Key, please do not include in in your code! Create a file `env
 ```
 
 and add that file to your `.gitignore` like this
+
 **.gitignore**
 ```
 env.json

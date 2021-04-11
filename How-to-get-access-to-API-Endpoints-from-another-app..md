@@ -63,7 +63,7 @@ To make the above code work you'll need to have the following function available
 ```
 
 
-After doing this `this.heimdallApp` will give you access to the API respectively from your app.js and `this.homey.app.heimdallApp` will give you access from a `device.js` and `driver.js`
+After doing this `this.heimdallApp` will give you access to the API from your `app.js` and `this.homey.app.heimdallApp` will give you access from a `device.js` and `driver.js`
 You can use `this.heimdall` and `this.homey.app.heimdall` to check availability, access the version number and access the API Key.
 
 Now that you are able to access Heimdall you can do the cool stuff, like registering listening to realtime events that are sent by Heimdall

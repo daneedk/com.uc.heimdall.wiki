@@ -2,7 +2,7 @@ In order to get access to the API Endpoints from your app you will have to setup
 
 (Examples are Homey SDKv3 versions)
 
-app.json
+**app.json**
 
 ```
 "permissions": [
@@ -12,7 +12,7 @@ app.json
 
 Next you will have to set up the connection, you can do this in the `onInit()` in your app.js
 
-app.js
+**app.js**
 
 ```
 class myApp extends Homey.app {
@@ -79,7 +79,8 @@ Now that you are able to access Heimdall you can do the cool stuff, like registe
     }
 ```
 
-GET
+**GET**
+
 To access any of the GET Endpoints you will need code like this in your app
 ```
     if ( this.heimdall.valid ) {
@@ -89,7 +90,8 @@ To access any of the GET Endpoints you will need code like this in your app
     }
 ```
 
-POST
+**POST**
+
 To access any of the POST Endpoints you need an API Key. Requests made to a POST Endpoint that don't have a valid API Key will be dropped. To get a API Key for your app you can send me a Personal Message on the [Homey Community Forum](https://community.athom.com).
 
 The code will have to look like this

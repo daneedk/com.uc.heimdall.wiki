@@ -1,5 +1,6 @@
 In order to get access to the API Endpoints from your app you will have to setup permission so your app is allowed to talk to Heimdall. You can do this by adding `homey:app:com.uc.heimdall` to the permissions in your app.json.
 
+(Examples are Homey SDKv3 versions)
 
 app.json
 
@@ -105,7 +106,7 @@ The code will have to look like this
               "sourceDevice": <device name>
           }
         }
-        this.homey.app.heimdallApp.post('/keypad/action',postBody)
+        this.heimdallApp.post('/keypad/action',postBody)
           .then((result) => this.log('Post ENTER info to Heimdall succes: ', result))
           .catch((error) => this.error('Post ENTER info to Heimdall error: ', error));
       }

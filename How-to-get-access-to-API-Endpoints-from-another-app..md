@@ -20,3 +20,5 @@ class myApp extends Homey.app {
 
     .....
 ```
+
+After doing this `this.heimdallApp` will give you access to the API respectively from your app.js and `this.homey.app.heimdallApp` will give you access from a `device.js` and `driver.js`

@@ -79,7 +79,7 @@ Now that you are able to access Heimdall you can do the cool stuff, like registe
     }
 ```
 
-**GET**
+### GET
 
 To access any of the GET Endpoints you will need code like this in your app
 ```
@@ -90,7 +90,7 @@ To access any of the GET Endpoints you will need code like this in your app
     }
 ```
 
-**POST**
+### POST
 
 To access any of the POST Endpoints you need an API Key. Requests made to a POST Endpoint that don't have a valid API Key will be dropped. To get a API Key for your app you can send me a Personal Message on the [Homey Community Forum](https://community.athom.com).
 
@@ -114,7 +114,7 @@ The code will have to look like this
       }
 ```
 
-**API Key** **_IMPORTANT_**
+### API Key _IMPORTANT_
 
 When using an API Key, please do not include in in your code! Create a file `env.json` like this
 

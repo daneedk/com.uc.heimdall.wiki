@@ -1,6 +1,7 @@
 Heimdall exposes some API Endpoints:
 
 GET
+
 `/devices`
 
 `/zones`
@@ -8,4 +9,5 @@ GET
 `/state/:type`
 
 POST
+
 `/keypad/:type`

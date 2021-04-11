@@ -114,7 +114,7 @@ The code will have to look like this
       }
 ```
 
-API Key
+**API Key** **_IMPORTANT_**
 
 When using an API Key, please do not include in in your code! Create a file `env.json` like this
 ```

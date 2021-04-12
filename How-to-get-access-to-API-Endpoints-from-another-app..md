@@ -109,8 +109,8 @@ The code will have to look like this
           }
         }
         this.heimdallApp.post('/keypad/action',postBody)
-          .then((result) => this.log('Post ENTER info to Heimdall succes: ', result))
-          .catch((error) => this.error('Post ENTER info to Heimdall error: ', error));
+          .then((result) => this.log('Heimdall API succes reply: ', result))
+          .catch((error) => this.error('Heimdall API error reply: ', error));
       }
 ```
 

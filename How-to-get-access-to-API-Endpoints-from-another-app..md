@@ -23,6 +23,23 @@ class myApp extends Homey.app {
     .....
 ```
 
+Now that you have created the `this.heimdallApp` object you can do the cool stuff like registering for events. The app you're looking for doesn't even have to be installed enabling you to be notified when it _is_ installed or uninstalled!
+
+```
+  this.heimdallApp
+    .on('realtime', (result,detail) => {
+      if ( result == "Surveillance Mode") {
+        this.log("The Surveillance Mode is set to: " + detail);
+      }
+    })
+    .on('install', result => {
+      this.log('Heimdall is installed');
+    })
+    .on('uninstall', result => {
+      this.log('Heimdall is uninstalled.');
+    });
+```
+
 To make sure the Heimdall version on the users Homey is the correct version you will have to check that and set some information on the `this.heimdall` object to be used throughout your app
 ```
     await this.heimdallApp.getVersion()
@@ -62,22 +79,10 @@ To make the above code work you'll need to have the following function available
   }
 ```
 
-
 After doing this `this.heimdallApp` will give you access to the API from your `app.js` and `this.homey.app.heimdallApp` will give you access from a `device.js` and `driver.js`
 You can use `this.heimdall` and `this.homey.app.heimdall` to check availability, access the version number and access the API Key.
 
-Now that you are able to access Heimdall you can do the cool stuff, like registering listening to realtime events that are sent by Heimdall
 
-```
-    if (this.heimdall.valid) {
-      this.heimdallApp
-        .on('realtime', (result,detail) => {
-          if ( result == "Surveillance Mode") {
-            this.log("The Surveillance Mode is set to: " + detail);
-          }
-        });
-    }
-```
 
 ### GET
 

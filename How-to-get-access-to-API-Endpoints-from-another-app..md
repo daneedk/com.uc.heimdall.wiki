@@ -100,7 +100,7 @@ The code will have to look like this
         let postBody = {          
           "APIKEY": this.heimdall.apikey,
           "actionReadable": <Action that will be displayed in Heimdall's log>,
-          "action": <disarm, arm, partially_arm, none>,
+          "action": <disarm, arm, partially_arm, enter, cancel, none>,
           "value": <pincode>,
           "diagnostics": {
               "sourceApp": <your apps name>,

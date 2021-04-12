@@ -110,7 +110,7 @@ The code will have to look like this
         }
         this.heimdallApp.post('/keypad/action',postBody)
           .then((result) => this.log('Heimdall API succes reply: ', result))
-          .catch((error) => this.error('Heimdall API error reply: ', error));
+          .catch((error) => this.error('Heimdall API ERROR reply: ', error));
       }
 ```
 

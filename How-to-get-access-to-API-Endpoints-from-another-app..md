@@ -143,3 +143,5 @@ the information in `env.json` can be retrieved by accessing `Homey.env` so retri
 ```
       this.heimdall.apikey = Homey.env.APIKEY;
 ```
+
+For more information, see the [App Structure at Athom Developer Documentation](https://apps-sdk-v3.developer.athom.com/tutorial-App%20Structure.html)

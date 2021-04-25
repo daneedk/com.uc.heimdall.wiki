@@ -110,7 +110,7 @@ The code will have to look like this
           "diagnostics": {
               "sourceApp": <your apps name>,
               "sourceFile": "drivers/<driver id>/device.js",
-              "sourceDevice": <device name>
+              "sourceDevice": this.getName()
           }
         }
         this.heimdallApp.post('/keypad/action',postBody)

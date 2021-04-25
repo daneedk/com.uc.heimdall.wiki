@@ -45,7 +45,7 @@ To make sure the Heimdall version on the users Homey is the correct version you 
     await this.heimdallApp.getVersion()
       .then((result) => {
         var runningVersion = this.parseVersionString(result);
-        var neededVersion = this.parseVersionString('2.0.43');
+        var neededVersion = this.parseVersionString('2.1.0');
         if ( runningVersion.minor >= neededVersion.minor && runningVersion.patch >= neededVersion.patch ) {
           this.log("Heimdall found with correct version");
           this.heimdall.version = result;

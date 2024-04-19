@@ -97,9 +97,9 @@ To access any of the GET Endpoints you will need code like this in your app
 
 ### POST
 
-To access any of the POST Endpoints you need an API Key. Requests made to a POST Endpoint that don't have a valid API Key will be dropped. To get a API Key for your app you can send me a Personal Message on the [Homey Community Forum](https://community.athom.com).
+To access any of the POST Endpoints you need an API Key. Requests made to a POST Endpoint that don't have a valid API Key will be dropped. To get a API Key for your app you can send me a Personal Message on the [Homey Community Forum](https://community.homey.app).
 
-The code will have to look like this
+The code will have to look like this: 
 ```
       if ( this.heimdall.valid ) {
         let postBody = {          
@@ -107,6 +107,7 @@ The code will have to look like this
           "actionReadable": <Action that will be displayed in Heimdall's log>,
           "action": <disarm, arm, partially_arm, enter, cancel, none>,
           "value": <pincode>,
+          "rfidtag": <rfidtag>,
           "diagnostics": {
               "sourceApp": <your apps name>,
               "sourceFile": "drivers/<driver id>/device.js",
@@ -117,6 +118,12 @@ The code will have to look like this
           .then((result) => this.log('Heimdall API succes reply: ', result))
           .catch((error) => this.error('Heimdall API ERROR reply: ', error));
       }
+```
+
+For registering an RFID tag, please use the `addtag` endpoint instead of `action`:
+
+```
+        this.homey.app.heimdallApp.post('/keypad/addtag',postBody)
 ```
 
 ### API Key _IMPORTANT_
@@ -144,4 +151,4 @@ the information in `env.json` can be retrieved by accessing `Homey.env` so retri
       this.heimdall.apikey = Homey.env.APIKEY;
 ```
 
-For more information, see the [App Structure at Athom Developer Documentation](https://apps-sdk-v3.developer.athom.com/tutorial-App%20Structure.html)
+For more information, see [The essential concepts of a Homey App](https://apps.developer.homey.app/the-basics/app)
